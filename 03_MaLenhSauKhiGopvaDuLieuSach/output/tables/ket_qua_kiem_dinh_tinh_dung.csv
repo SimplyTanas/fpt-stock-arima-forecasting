@@ -1,0 +1,5 @@
+Chuỗi dữ liệu,Kiểm định,Thống kê kiểm định,p-value,Kết luận
+Log Giá (d=0),ADF,-1.1486,0.6953,Không dừng
+Lợi suất Log (d=1),ADF,-18.7978,0.0,Dừng
+Log Giá (d=0),KPSS,0.7641,0.01,Không dừng
+Lợi suất Log (d=1),KPSS,0.7771,0.01,Dừng
