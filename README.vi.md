@@ -22,9 +22,9 @@ Pipeline Python tự động hóa phân tích chuỗi thời gian và dự báo 
 
 | Tập dữ liệu | Đường dẫn | Khoảng thời gian | Số phiên |
 | :--- | :--- | :---: | :---: |
-| **Train** | `02_Du_lieu_goc/train.csv` | `2024-01-02` → `2025-12-10` | 507 |
-| **Validation** | `02_Du_lieu_goc/val.csv` | `2025-12-11` → `2026-05-12` | 109 |
-| **Test (giữ riêng)** | `02_Du_lieu_goc/test.csv` | `2026-05-13` → `2026-10-13` | 109 |
+| **Train** | `data/train.csv` | `2024-01-02` → `2025-12-10` | 507 |
+| **Validation** | `data/val.csv` | `2025-12-11` → `2026-05-12` | 109 |
+| **Test (giữ riêng)** | `data/test.csv` | `2026-05-13` → `2026-10-13` | 109 |
 
 *(Tệp `du_lieu_sach.csv` gộp Train + Validation gồm `616` quan sát đã làm sạch.)*
 
@@ -67,20 +67,18 @@ Pipeline Python tự động hóa phân tích chuỗi thời gian và dự báo 
 
 ```text
 .
-├── 02_Du_lieu_goc/
-│   ├── train.csv                              # Tập huấn luyện gốc (507 phiên)
-│   ├── val.csv                                # Tập thẩm định gốc (109 phiên)
-│   └── test.csv                               # Tập kiểm tra giữ riêng (109 phiên)
-├── 03_MaLenhSauKhiGopvaDuLieuSach/
-│   ├── main.py                                # Pipeline ARIMA tự động hoàn chỉnh
-│   ├── train.csv                              # Bản sao làm việc của tập train
-│   ├── val.csv                                # Bản sao làm việc của tập val
-│   ├── du_lieu_sach.csv                       # Dữ liệu sạch đã gộp (616 phiên)
-│   └── output/
-│       ├── pic/                               # Biểu đồ chẩn đoán & dự báo (PNG)
-│       └── tables/                            # Bảng thống kê, kiểm định & sai số (CSV)
-├── README.md                                  # Tài liệu tiếng Anh
-└── README.vi.md                               # Tài liệu tiếng Việt
+├── data/
+│   ├── train.csv                    # Tập huấn luyện (507 phiên)
+│   ├── val.csv                      # Tập thẩm định (109 phiên)
+│   ├── test.csv                     # Tập kiểm tra giữ riêng (109 phiên)
+│   └── du_lieu_sach.csv             # Dữ liệu sạch đã gộp (616 phiên)
+├── output/
+│   ├── figures/                     # Biểu đồ chẩn đoán & dự báo (PNG)
+│   └── tables/                      # Bảng thống kê, kiểm định & sai số (CSV)
+├── src/
+│   └── main.py                      # Pipeline ARIMA tự động hoàn chỉnh
+├── README.md                        # Tài liệu tiếng Anh
+└── README.vi.md                     # Tài liệu tiếng Việt
 ```
 
 ---
@@ -91,8 +89,7 @@ Yêu cầu Python >= 3.8.
 
 ```bash
 pip install pandas numpy matplotlib scikit-learn statsmodels scipy
-cd 03_MaLenhSauKhiGopvaDuLieuSach
-python main.py
+python src/main.py
 ```
 
-Toàn bộ bảng kết quả CSV sẽ được xuất vào `output/tables/` và biểu đồ PNG vào `output/pic/`.
+Toàn bộ bảng kết quả CSV sẽ được xuất vào `output/tables/` và biểu đồ PNG vào `output/figures/`.

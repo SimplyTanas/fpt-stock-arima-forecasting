@@ -22,9 +22,9 @@ An automated Python time-series modeling pipeline for analyzing and forecasting 
 
 | Split | File | Date Range | Trading Days |
 | :--- | :--- | :---: | :---: |
-| **Train** | `02_Du_lieu_goc/train.csv` | `2024-01-02` → `2025-12-10` | 507 |
-| **Validation** | `02_Du_lieu_goc/val.csv` | `2025-12-11` → `2026-05-12` | 109 |
-| **Test (held-out)** | `02_Du_lieu_goc/test.csv` | `2026-05-13` → `2026-10-13` | 109 |
+| **Train** | `data/train.csv` | `2024-01-02` → `2025-12-10` | 507 |
+| **Validation** | `data/val.csv` | `2025-12-11` → `2026-05-12` | 109 |
+| **Test (held-out)** | `data/test.csv` | `2026-05-13` → `2026-10-13` | 109 |
 
 *(The cleaned combined development file `du_lieu_sach.csv` contains `616` observations covering train + validation.)*
 
@@ -67,20 +67,18 @@ An automated Python time-series modeling pipeline for analyzing and forecasting 
 
 ```text
 .
-├── 02_Du_lieu_goc/
-│   ├── train.csv                              # Raw training split (507 sessions)
-│   ├── val.csv                                # Raw validation split (109 sessions)
-│   └── test.csv                               # Raw held-out test split (109 sessions)
-├── 03_MaLenhSauKhiGopvaDuLieuSach/
-│   ├── main.py                                # Automated end-to-end ARIMA pipeline
-│   ├── train.csv                              # Working copy of train split
-│   ├── val.csv                                # Working copy of validation split
-│   ├── du_lieu_sach.csv                       # Cleaned merged series (616 sessions)
-│   └── output/
-│       ├── pic/                               # Generated diagnostic & forecast charts (PNG)
-│       └── tables/                            # Exported metrics & test tables (CSV)
-├── README.md                                  # English README
-└── README.vi.md                               # Vietnamese README
+├── data/
+│   ├── train.csv                    # Training split (507 sessions)
+│   ├── val.csv                      # Validation split (109 sessions)
+│   ├── test.csv                     # Held-out test split (109 sessions)
+│   └── du_lieu_sach.csv             # Cleaned merged series (616 sessions)
+├── output/
+│   ├── figures/                     # Generated diagnostic & forecast charts (PNG)
+│   └── tables/                      # Exported metrics & test tables (CSV)
+├── src/
+│   └── main.py                      # Automated end-to-end ARIMA pipeline
+├── README.md                        # English README
+└── README.vi.md                     # Vietnamese README
 ```
 
 ---
@@ -91,8 +89,7 @@ Requires Python >= 3.8.
 
 ```bash
 pip install pandas numpy matplotlib scikit-learn statsmodels scipy
-cd 03_MaLenhSauKhiGopvaDuLieuSach
-python main.py
+python src/main.py
 ```
 
-All generated CSV tables are written to `output/tables/` and charts to `output/pic/`.
+All generated CSV tables are written to `output/tables/` and charts to `output/figures/`.

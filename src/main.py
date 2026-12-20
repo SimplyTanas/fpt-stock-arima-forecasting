@@ -20,10 +20,10 @@ from statsmodels.tsa.stattools import adfuller, kpss
 warnings.filterwarnings("ignore")
 
 # --- CẤU HÌNH THƯ MỤC DỰ ÁN ---
-BASE_DIR = Path(__file__).resolve().parent
-DATA_DIR = BASE_DIR
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "output"
-PIC_DIR = OUTPUT_DIR / "pic"
+PIC_DIR = OUTPUT_DIR / "figures"
 TABLE_DIR = OUTPUT_DIR / "tables"
 
 PIC_DIR.mkdir(parents=True, exist_ok=True)
@@ -445,10 +445,10 @@ def main():
 
   if not train_path.exists() or not val_path.exists():
     print(
-        "[LỖI] Không tìm thấy file train.csv hoặc val.csv trong thư mục làm"
-        " việc!"
+        "[LỖI] Không tìm thấy file train.csv hoặc val.csv trong thư mục"
+        f" {DATA_DIR}!"
     )
-    print("Vui lòng đặt hai file dữ liệu vào cùng thư mục với script này.")
+    print("Vui lòng đặt hai file dữ liệu vào thư mục data/.")
     return
 
   # 1. Làm sạch dữ liệu
